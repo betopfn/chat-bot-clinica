@@ -12,6 +12,13 @@ intents:
 entities:
   - especialidade
 slots:
+  especialidade:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: especialidade
+
+rules:
 
 
 responses:
@@ -35,7 +42,10 @@ responses:
   - text: "I am a bot, powered by Rasa."
 
   utter_agendamento:
-    - text: "Sim, Temos esses horários disponívéis, qual tipo de médico você procura?"
+    - text: "Olá, vamos iniciar seu atendimento, qual tipo de médico você procura?"
+
+  utter_confirmada_especialidade:
+    - text: "Certo, prosseguiremos o atendimento para a especialidade {especialidade}, para qual data você quer marcar?"
 
 session_config:
   session_expiration_time: 60

@@ -11,3 +11,17 @@ rules:
   steps:
   - intent: bot_challenge
   - action: utter_iamabot
+
+- rule: Ativar agendamento com especialidade
+  condition:
+    - slot_was_set:
+        - especialidade
+  steps:
+    - intent: agendar_consulta
+    - action: utter_confirmada_especialidade
+
+- rule: Pedir especialidade para agendamento
+  steps:
+    - intent: agendar_consulta
+    - action: utter_agendamento
+
