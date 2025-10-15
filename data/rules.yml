@@ -1,27 +1,15 @@
 version: "3.1"
 
 rules:
-
-- rule: Say goodbye anytime the user says goodbye
-  steps:
-  - intent: goodbye
-  - action: utter_goodbye
-
-- rule: Say 'I am a bot' anytime the user challenges
-  steps:
-  - intent: bot_challenge
-  - action: utter_iamabot
-
-- rule: Ativar agendamento com especialidade
-  condition:
-    - slot_was_set:
-        - especialidade
-  steps:
-    - intent: agendar_consulta
-    - action: utter_confirmada_especialidade
-
-- rule: Pedir especialidade para agendamento
-  steps:
-    - intent: agendar_consulta
-    - action: utter_agendamento
-
+  - rule: Ativar formulário de agendamento
+    steps:
+      - intent: agendar_consulta
+      - action: agendamento_form
+      - active_loop: agendamento_form
+  - rule: Enviar formulário de agendamento
+    condition:
+      - active_loop: agendamento_form
+    steps:
+      - action: agendamento_form
+      - active_loop: null
+      - action: utter_agendamento_concluido

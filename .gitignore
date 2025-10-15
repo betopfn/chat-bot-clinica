@@ -1,0 +1,31 @@
+# --- Ambiente Virtual ---
+.venv/
+venv/
+env/
+
+# --- Arquivos específicos do Rasa ---
+models/
+.rasa/
+results/
+*.log
+logs/
+*.db
+db/
+
+# --- Cache e arquivos compilados do Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- Arquivos de IDEs e Editores de Código ---
+.idea/
+.vscode/
+
+# --- Arquivos de Sistema Operacional ---
+.DS_Store
+Thumbs.db
+
+# --- Arquivos de Credenciais (Recomendado) ---
+# credentials.yml
+# endpoints.yml

@@ -1,51 +1,62 @@
 version: "3.1"
 
 intents:
-  - greet
-  - goodbye
-  - affirm
-  - deny
-  - mood_great
-  - mood_unhappy
-  - bot_challenge
   - agendar_consulta
+  - informar_data
 entities:
   - especialidade
+  - time
+
+
 slots:
   especialidade:
     type: text
     mappings:
     - type: from_entity
       entity: especialidade
+  data:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: time
+  nome_completo:
+    type: text
+    mappings:
+      - type: from_text
+        conditions:
+        - active_loop: agendamento_form
+          requested_slot: nome_completo
+
 
 rules:
 
+forms:
+  agendamento_form:
+    required_slots:
+      - especialidade
+      - data
+      - nome_completo
+
+
+
 
 responses:
-  utter_greet:
-  - text: "Hey! How are you?"
 
-  utter_cheer_up:
-  - text: "Here is something to cheer you up:"
-    image: "https://i.imgur.com/nGF1K8f.jpg"
-
-  utter_did_that_help:
-  - text: "Did that help you?"
-
-  utter_happy:
-  - text: "Great, carry on!"
-
-  utter_goodbye:
-  - text: "Bye"
-
-  utter_iamabot:
-  - text: "I am a bot, powered by Rasa."
-
-  utter_agendamento:
+  utter_ask_especialidade:
     - text: "Olá, vamos iniciar seu atendimento, qual tipo de médico você procura?"
 
   utter_confirmada_especialidade:
     - text: "Certo, prosseguiremos o atendimento para a especialidade {especialidade}, para qual data você quer marcar?"
+
+  utter_ask_data:
+    - text: "Perfeito. Para qual data você gostaria de agendar?"
+
+  utter_ask_nome_completo:
+    - text: "Qual seu nome completo?"
+
+
+  utter_agendamento_concluido:
+    - text: "Perfeito, {nome_completo}! Sua solicitação de consulta com {especialidade} para o dia {data} foi registrada. Entraremos em contato para confirmar o horário."
 
 session_config:
   session_expiration_time: 60
